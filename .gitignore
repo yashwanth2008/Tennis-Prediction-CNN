@@ -1,0 +1,27 @@
+
+# Python environment
+venv/
+.venv/
+
+# Dataset
+train/
+test/
+valid/
+training/tennis-ball-detection-6/
+
+# Large model weights
+*.pt
+
+# Videos
+*.mp4
+*.avi
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# VS Code settings (optional)
+.vscode/
