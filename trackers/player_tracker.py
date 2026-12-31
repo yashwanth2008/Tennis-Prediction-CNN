@@ -1,4 +1,5 @@
 from ultralytics import YOLO
+import cv2
 
 class PlayerTracker:
     def __init__(self,model_path):
@@ -26,4 +27,15 @@ class PlayerTracker:
                 palyer_dict[track_id] = result
         return palyer_dict
 
-    def draw_bboxxes
+    def draw_bboxxes(self,video_frames, player_detections):
+        output_video_frames =[]
+
+        for frame, player_dict in zip(video_frames, player_detections):
+            # Draw the boundary boxes
+            for track_id, bbox in player_dict.items():
+                x1,y1,x2,y2 = bbox
+                cv2.putText(frame, f"player id : {track_id}", (int(bbox[0], int(bbox[1]-19))), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 0, 255), 2)
+                frame = cv2.rectangle(frame, (int(x1), int(y1)), (int(x2), int(y2)), (0, 0, 255), 2)
+            output_video_frames.append(frame)
+
+            return output_video_frames
